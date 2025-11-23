@@ -1,0 +1,20 @@
+INSERT INTO college (CollegeID, CollegeName) VALUES
+(1, 'College of Engineering'),
+(2, 'College of Mathematics'),
+(3, 'College of Science'),
+(4, 'College of Arts'),
+(5, 'Technology');
+
+
+
+INSERT INTO department (DeptName, DeptID, CollegeID) VALUES
+('Computer Engineering', 1, 1),
+('Electrical Engineering', 2, 1),
+('Physics', 3, 2),
+('Statistics', 4, 2),
+('Biology', 5, 3),
+('Chemistry', 6, 3),
+('Literature', 7, 4),
+('Music', 8, 4),
+('Computer Science', 9, 5),
+('Cyber Security', 10, 5);
