@@ -1,0 +1,49 @@
+-- 1. Computer Engineering (DeptID = 1)
+INSERT INTO Course VALUES
+('CPE101', 3, 'Digital Logic Design', 'Introduction to digital systems, logic gates, and combinational circuits.', 1),
+('CPE201', 4, 'Microprocessors', 'Study of microprocessor architecture and assembly programming.', 1);
+
+-- 2. Electrical Engineering (DeptID = 2)
+INSERT INTO Course VALUES
+('EE110', 3, 'Circuits I', 'Analysis of DC/AC circuits including resistive networks.', 2),
+('EE220', 3, 'Electromagnetics', 'Fundamentals of electromagnetic fields and wave propagation.', 2);
+
+-- 3. Physics (DeptID = 3)
+INSERT INTO Course VALUES
+('PHY101', 4, 'General Physics I', 'Newtonian mechanics, motion, energy, and momentum.', 3),
+('PHY202', 4, 'Modern Physics', 'Introduction to relativity, quantum mechanics, and atomic structure.', 3);
+
+-- 4. Statistics (DeptID = 4)
+INSERT INTO Course VALUES
+('STAT200', 3, 'Intro to Statistics', 'Descriptive statistics, probability, and hypothesis testing.', 4),
+('STAT310', 3, 'Regression Analysis', 'Linear and multiple regression modeling techniques.', 4);
+
+-- 5. Biology (DeptID = 5)
+INSERT INTO Course VALUES
+('BIO111', 4, 'General Biology I', 'Cell structure, metabolism, and basic genetics.', 5),
+('BIO230', 3, 'Ecology', 'Study of ecosystems, population dynamics, and environmental interactions.', 5);
+
+-- 6. Chemistry (DeptID = 6)
+INSERT INTO Course VALUES
+('CHEM101', 4, 'General Chemistry I', 'Atomic structure, chemical bonding, and stoichiometry.', 6),
+('CHEM210', 3, 'Organic Chemistry I', 'Structure and reactions of carbon-based molecules.', 6);
+
+-- 7. Literature (DeptID = 7)
+INSERT INTO Course VALUES
+('LIT100', 3, 'Intro to Literature', 'Study of fiction, poetry, and drama across cultures.', 7),
+('LIT205', 3, 'American Literature', 'Survey of major authors and movements in American literature.', 7);
+
+-- 8. Music (DeptID = 8)
+INSERT INTO Course VALUES
+('MUS101', 2, 'Music Theory I', 'Fundamentals of notation, harmony, and rhythm.', 8),
+('MUS150', 1, 'Choir Ensemble', 'Performance-based vocal ensemble course.', 8);
+
+-- 9. Computer Science (DeptID = 9)
+INSERT INTO Course VALUES
+('CS101', 3, 'Intro to Programming', 'Foundational programming concepts using Python.', 9),
+('CS210', 3, 'Data Structures', 'Study of lists, trees, graphs, and algorithmic efficiency.', 9);
+
+-- 10. Cyber Security (DeptID = 10)
+INSERT INTO Course VALUES
+('CYB200', 3, 'Fundamentals of Cybersecurity', 'Threats, vulnerabilities, and protection mechanisms.', 10),
+('CYB320', 3, 'Network Security', 'Security principles for wired and wireless networks.', 10);
