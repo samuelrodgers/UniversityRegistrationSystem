@@ -30,15 +30,6 @@ CREATE TABLE `college` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `college`
---
-
-LOCK TABLES `college` WRITE;
-/*!40000 ALTER TABLE `college` DISABLE KEYS */;
-/*!40000 ALTER TABLE `college` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `course`
 --
 
@@ -46,7 +37,7 @@ DROP TABLE IF EXISTS `course`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `course` (
-  `CourseCode` int NOT NULL,
+  `CourseCode` varchar(8) NOT NULL,
   `CreditHours` int NOT NULL,
   `Title` varchar(100) NOT NULL,
   `Description` varchar(250) NOT NULL,
@@ -56,15 +47,6 @@ CREATE TABLE `course` (
   CONSTRAINT `course_ibfk_1` FOREIGN KEY (`DeptID`) REFERENCES `department` (`DeptID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `course`
---
-
-LOCK TABLES `course` WRITE;
-/*!40000 ALTER TABLE `course` DISABLE KEYS */;
-/*!40000 ALTER TABLE `course` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `department`
@@ -84,15 +66,6 @@ CREATE TABLE `department` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `department`
---
-
-LOCK TABLES `department` WRITE;
-/*!40000 ALTER TABLE `department` DISABLE KEYS */;
-/*!40000 ALTER TABLE `department` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `enrollment`
 --
 
@@ -109,15 +82,6 @@ CREATE TABLE `enrollment` (
   CONSTRAINT `enrollment_ibfk_2` FOREIGN KEY (`CRN`) REFERENCES `section` (`CRN`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `enrollment`
---
-
-LOCK TABLES `enrollment` WRITE;
-/*!40000 ALTER TABLE `enrollment` DISABLE KEYS */;
-/*!40000 ALTER TABLE `enrollment` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `grade`
@@ -141,15 +105,6 @@ CREATE TABLE `grade` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `grade`
---
-
-LOCK TABLES `grade` WRITE;
-/*!40000 ALTER TABLE `grade` DISABLE KEYS */;
-/*!40000 ALTER TABLE `grade` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `prerequisite`
 --
 
@@ -157,23 +112,14 @@ DROP TABLE IF EXISTS `prerequisite`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `prerequisite` (
-  `Course` int NOT NULL,
-  `CourseRequired` int NOT NULL,
+  `Course` varchar(8) NOT NULL,
+  `CourseRequired` varchar(8) NOT NULL,
   PRIMARY KEY (`Course`,`CourseRequired`),
   KEY `CourseRequired` (`CourseRequired`),
   CONSTRAINT `prerequisite_ibfk_1` FOREIGN KEY (`Course`) REFERENCES `course` (`CourseCode`),
   CONSTRAINT `prerequisite_ibfk_2` FOREIGN KEY (`CourseRequired`) REFERENCES `course` (`CourseCode`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `prerequisite`
---
-
-LOCK TABLES `prerequisite` WRITE;
-/*!40000 ALTER TABLE `prerequisite` DISABLE KEYS */;
-/*!40000 ALTER TABLE `prerequisite` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `professor`
@@ -195,15 +141,6 @@ CREATE TABLE `professor` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `professor`
---
-
-LOCK TABLES `professor` WRITE;
-/*!40000 ALTER TABLE `professor` DISABLE KEYS */;
-/*!40000 ALTER TABLE `professor` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `section`
 --
 
@@ -217,24 +154,15 @@ CREATE TABLE `section` (
   `Season` varchar(10) NOT NULL,
   `Year` int NOT NULL,
   `CRN` int NOT NULL,
-  `CourseCode` int NOT NULL,
+  `CourseCode` varchar(8) NOT NULL,
   `TaughtBy` int NOT NULL,
   PRIMARY KEY (`CRN`),
-  KEY `CourseCode` (`CourseCode`),
   KEY `TaughtBy` (`TaughtBy`),
+  KEY `section_ibfk_1_idx` (`CourseCode`),
   CONSTRAINT `section_ibfk_1` FOREIGN KEY (`CourseCode`) REFERENCES `course` (`CourseCode`),
   CONSTRAINT `section_ibfk_2` FOREIGN KEY (`TaughtBy`) REFERENCES `professor` (`PID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `section`
---
-
-LOCK TABLES `section` WRITE;
-/*!40000 ALTER TABLE `section` DISABLE KEYS */;
-/*!40000 ALTER TABLE `section` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `student`
@@ -253,15 +181,6 @@ CREATE TABLE `student` (
   UNIQUE KEY `Email` (`Email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `student`
---
-
-LOCK TABLES `student` WRITE;
-/*!40000 ALTER TABLE `student` DISABLE KEYS */;
-/*!40000 ALTER TABLE `student` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -272,4 +191,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-11-20 18:43:41
+-- Dump completed on 2025-11-24 22:42:12
