@@ -1,0 +1,19 @@
+DELIMITER $$
+
+CREATE TRIGGER check_grade_consistency
+BEFORE INSERT ON grade
+FOR EACH ROW
+BEGIN
+    IF NOT (
+      (NEW.LetterGrade = 'A' AND NEW.GradeValue = 100) OR
+      (NEW.LetterGrade = 'B' AND NEW.GradeValue = 90)  OR
+      (NEW.LetterGrade = 'C' AND NEW.GradeValue = 80)  OR
+      (NEW.LetterGrade = 'D' AND NEW.GradeValue = 70)  OR
+      (NEW.LetterGrade = 'F' AND NEW.GradeValue = 60)
+      ) 
+    THEN SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Invalid LetterGrade/GradeValue combination.';
+END IF;
+END$$
+
+DELIMITER ;

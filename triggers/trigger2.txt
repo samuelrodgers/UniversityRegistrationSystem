@@ -1,0 +1,13 @@
+DELIMITER $$
+
+CREATE TRIGGER add_to_probation_after_failing
+AFTER INSERT ON grade
+FOR EACH ROW
+BEGIN
+  IF NEW.LetterGrade = 'F' THEN
+    INSERT INTO Probation (StudentID, GradeID)
+    VALUES (NEW.StudentID, NEW.GradeID);
+  END IF;
+END$$
+
+DELIMITER ;

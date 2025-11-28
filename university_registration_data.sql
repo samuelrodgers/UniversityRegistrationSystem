@@ -61,9 +61,55 @@ UNLOCK TABLES;
 
 LOCK TABLES `grade` WRITE;
 /*!40000 ALTER TABLE `grade` DISABLE KEYS */;
-INSERT INTO `grade` VALUES ('Midterm','A',1,1001,5001,100),('Final','B',2,1001,5001,90),('Project','A',3,1001,5009,100),('Midterm','B',4,1002,5005,90),('Final','A',5,1002,5005,100),('Lab','B',6,1002,5006,90),('Midterm','C',7,1003,5003,80),('Final','B',8,1003,5003,90),('Project','A',9,1003,5009,100),('Final','B',10,1004,5006,90);
+INSERT INTO `grade` VALUES ('Midterm','A',1,1001,5001,100),('Final','B',2,1001,5001,90),('Project','A',3,1001,5009,100),('Midterm','B',4,1002,5005,90),('Final','A',5,1002,5005,100),('Lab','B',6,1002,5006,90),('Midterm','C',7,1003,5003,80),('Final','B',8,1003,5003,90),('Project','A',9,1003,5009,100),('Final','B',10,1004,5006,90),('Homework','F',11,1003,5003,60);
 /*!40000 ALTER TABLE `grade` ENABLE KEYS */;
 UNLOCK TABLES;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `check_grade_consistency` BEFORE INSERT ON `grade` FOR EACH ROW BEGIN
+    IF NOT (
+      (NEW.LetterGrade = 'A' AND NEW.GradeValue = 100) OR
+      (NEW.LetterGrade = 'B' AND NEW.GradeValue = 90)  OR
+      (NEW.LetterGrade = 'C' AND NEW.GradeValue = 80)  OR
+      (NEW.LetterGrade = 'D' AND NEW.GradeValue = 70)  OR
+      (NEW.LetterGrade = 'F' AND NEW.GradeValue = 60)
+      ) 
+    THEN SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Invalid LetterGrade/GradeValue combination.';
+END IF;
+END */;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `add_to_probation_after_failing` AFTER INSERT ON `grade` FOR EACH ROW BEGIN
+    IF NEW.LetterGrade = 'F' THEN
+        INSERT INTO Probation (StudentID, GradeID)
+        VALUES (NEW.StudentID, NEW.GradeID);
+    END IF;
+END */;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
 
 --
 -- Dumping data for table `prerequisite`
@@ -73,6 +119,16 @@ LOCK TABLES `prerequisite` WRITE;
 /*!40000 ALTER TABLE `prerequisite` DISABLE KEYS */;
 INSERT INTO `prerequisite` VALUES ('CHEM210','CHEM101'),('CPE201','CPE101'),('CS210','CS101'),('CYB320','CYB200'),('PHY202','PHY101'),('STAT310','STAT200');
 /*!40000 ALTER TABLE `prerequisite` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Dumping data for table `probation`
+--
+
+LOCK TABLES `probation` WRITE;
+/*!40000 ALTER TABLE `probation` DISABLE KEYS */;
+INSERT INTO `probation` VALUES (1003,11);
+/*!40000 ALTER TABLE `probation` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -114,4 +170,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-11-28 16:19:59
+-- Dump completed on 2025-11-28 16:47:38
