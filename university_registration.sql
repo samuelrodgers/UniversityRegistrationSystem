@@ -96,6 +96,7 @@ CREATE TABLE `grade` (
   `GradeID` int NOT NULL,
   `StudentID` int NOT NULL,
   `CRN` int NOT NULL,
+  `GradeValue` int NOT NULL,
   PRIMARY KEY (`GradeID`),
   KEY `StudentID` (`StudentID`),
   KEY `CRN` (`CRN`),
@@ -191,4 +192,4 @@ CREATE TABLE `student` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-11-24 22:42:12
+-- Dump completed on 2025-11-28 16:19:49
