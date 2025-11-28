@@ -54,3 +54,19 @@ LEFT JOIN grade AS g
     ON g.CRN = e.CRn AND g.StudentID = e.StudentID
 WHERE e.StudentID = 1001
 ORDER BY sec.Year, sec.Season, c.CourseCode;
+
+-- Query 4
+-- Calculate the average grade for a specific section.
+-- (Assumes grade_value is numeric or can be cast)
+
+SELECT 
+    sec.CRN,
+    AVG(g.GradeValue) AS AverageGrade
+FROM Section sec
+JOIN Enrollment e
+    ON sec.CRN = e.CRN
+JOIN Grade g
+    ON g.StudentID = e.StudentID
+   AND g.CRN = e.CRN
+WHERE sec.CRN = 8324
+GROUP BY sec.CRN;
