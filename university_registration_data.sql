@@ -137,7 +137,7 @@ UNLOCK TABLES;
 
 LOCK TABLES `professor` WRITE;
 /*!40000 ALTER TABLE `professor` DISABLE KEYS */;
-INSERT INTO `professor` VALUES (1,'Dr. Alice Johnson','alice.johnson@cnu.edu','Room 101',1),(2,'Dr. Bob Smith','bob.smith@cnu.edu','Room 102',2),(3,'Dr. Carol Lee','carol.lee@cnu.edu','Room 201',3),(4,'Dr. David Kim','david.kim@cnu.edu','Room 202',4),(5,'Dr. Emily Chen','emily.chen@cnu.edu','Lab 301',5),(6,'Dr. Frank White','frank.white@cnu.edu','Lab 302',6),(7,'Dr. Grace Liu','grace.liu@cnu.edu','Room 401',7),(8,'Dr. Henry Adams','henry.adams@cnu.edu','Room 402',8),(9,'Dr. Ian Parker','ian.parker@cnu.edu','Lab 501',9),(10,'Dr. Jane Foster','jane.foster@cnu.edu','Lab 502',10);
+INSERT INTO `professor` VALUES (1,'Dr. Dre','dre@cnu.edu','Room 101',1),(2,'Dr. John Smith','john.smith@cnu.edu','Room 102',2),(3,'Dr. Bruce Lee','brucel.lee@cnu.edu','Room 201',3),(4,'Dr. David Kim','david.kim@cnu.edu','Room 202',4),(5,'Donald Duck','donald.duck@cnu.edu','Lab 301',5),(6,'Dr. Walter White','walter.white@cnu.edu','Lab 302',6),(7,'The Hulk','bruce.banner@cnu.edu','Room 401',7),(8,'Eminem','slim.shady@cnu.edu','Room 402',8),(9,'Dr. Ronald McDonald','ronald.mcdonaldr@cnu.edu','Lab 501',9),(10,'Dr. Jane Foster','jane.foster@cnu.edu','Lab 502',10);
 /*!40000 ALTER TABLE `professor` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -170,4 +170,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-11-28 16:47:38
+-- Dump completed on 2025-12-02 18:46:40
