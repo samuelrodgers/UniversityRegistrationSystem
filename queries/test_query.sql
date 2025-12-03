@@ -31,8 +31,8 @@ JOIN section AS sec
     ON e.CRN = sec.CRN
 JOIN course AS c
     ON sec.CourseCode = c.CourseCode
-WHERE c.CourseCode = 'CS 101'
-  AND sec.Season = 'Spring' AND sec.Year = 2025
+WHERE c.CourseCode = 'CS101'
+  AND sec.Season = 'Fall' AND sec.Year = 2025
 ORDER BY s.Name;
 
 
@@ -44,15 +44,16 @@ SELECT
     c.CourseCode,
     c.Title,
     CONCAT(sec.Season, ' ', sec.Year) AS Semester,
-    g.LetterGrade
+    AVG(g.GradeValue) AS Grade
 FROM enrollment AS e
 JOIN section AS sec
     ON e.CRN = sec.CRN
 JOIN course AS c
     ON sec.CourseCode = c.CourseCode
 LEFT JOIN grade AS g
-    ON g.CRN = e.CRn AND g.StudentID = e.StudentID
-WHERE e.StudentID = 1001
+    ON g.CRN = e.CRN AND g.StudentID = e.StudentID
+WHERE e.StudentID = 1003
+GROUP BY c.CourseCode, c.Title, sec.Season, sec.Year
 ORDER BY sec.Year, sec.Season, c.CourseCode;
 
 -- Query 4
@@ -68,5 +69,5 @@ JOIN Enrollment e
 JOIN Grade g
     ON g.StudentID = e.StudentID
    AND g.CRN = e.CRN
-WHERE sec.CRN = 8324
+WHERE sec.CRN = 5006
 GROUP BY sec.CRN;
